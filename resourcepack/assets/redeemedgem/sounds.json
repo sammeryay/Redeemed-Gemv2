@@ -1,0 +1,7 @@
+{
+  "clap": {
+    "sounds": [
+      { "name": "redeemedgem:clap", "volume": 1.0 }
+    ]
+  }
+}

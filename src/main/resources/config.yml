@@ -1,0 +1,128 @@
+# RedeemedGem configuration.
+# All text uses MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# Everything about health and damage is in HEARTS. 1 heart = 2 health points, the normal bar is 10 hearts.
+# You can change almost all of this in game with /redeemed config (admins only).
+
+# Only these player names may use /redeemed give, take and config (the console always can).
+# Leave it as [] to allow anyone with the redeemedgem.admin permission.
+give-restricted-to: []
+
+default-hearts: 10          # what max health goes back to if someone loses the gem
+
+messages:
+  no-permission: "<red>You don't have permission to do that."
+  gem-soulbound: "<gray>The Redeemed Gem is soulbound to you."
+  no-swap-target: "<gray>There is nobody close enough to swap with."
+
+items:
+  redeemed_gem:
+    name: "<!italic><#FFB300><bold>Redeemed</bold></#FFB300> <gradient:#FFB300:#FFE066>Gem</gradient>"
+    rarity: "Mythic"             # the "(Mythic)" line under the name, "" hides it
+    rarity-color: "#9E6DD7"
+    tagline: "Unchained"
+    material: ECHO_SHARD
+    item-model: "redeemedgem:redeemed_gem"
+    tooltip-style: ""
+    tooltip-padding-spaces: 36   # keeps the tooltip wide enough for the longest line
+
+redeemed-gem:
+  soulbound: true               # can't be dropped, stored in chests or lost on death
+  double-click-ms: 400          # how fast a double click has to be
+  ignore-armor: true            # Dismantle damage ignores armor (Cleave is always true damage)
+  affect-mobs: false            # abilities also hit mobs (trusted players are always safe)
+  show-hints: true              # small grey "Hit a player" style hints in the tooltip
+
+  hud:
+    enabled: true               # the Ready! / charges / time line above the hotbar
+    update-ticks: 4
+
+  # The LEFT slot works with charges, not a cooldown. Cleave spends one per slash, Dismantle needs
+  # all of them. One charge comes back every recharge-seconds.
+  charges:
+    max: 3
+    recharge-seconds: 10
+
+  # MIDDLE and RIGHT have a normal cooldown (seconds).
+  cooldowns:
+    middle: 45
+    right: 90
+
+  abilities:
+    # ---- LEFT, hit a player with the gem in your main hand ----------------------------------
+    cleave:
+      name: "Cleave"
+      color: "#FFD24A"
+      particles: true
+      slash-damage-hearts: 2.0      # TRUE damage (ignores armor, absorption, resistance and totems)
+      slash-interval-seconds: 2.0   # time between the automatic slashes
+      max-range: 30                 # the slashes stop if the target gets this far away
+
+    # ---- LEFT, hit the air with the gem in your main hand (needs ALL charges) ---------------
+    dismantle:
+      name: "Dismantle"
+      color: "#FFC21A"
+      particles: true
+      slashes: 6                    # how many times you can hit the air before it is over
+      damage-hearts: 0.5            # per slash, per player it cuts through
+      range: 20                     # how far a slash travels (walls stop it)
+      width: 1.2                    # how wide a slash is
+      idle-timeout-seconds: 6       # the rest are lost if you wait this long between slashes
+      min-interval-ticks: 4         # the fastest you can slash (20 ticks = 1 second)
+
+    # ---- MIDDLE, double right click with the gem in your offhand ----------------------------
+    boogie-woogie:
+      name: "Boogie Woogie"
+      color: "#FFB020"
+      particles: true
+      radius: 10                    # who you can swap with
+      prefer-aimed: true            # swap with whoever you're looking at; if nobody, the nearest
+
+    # ---- RIGHT, right click with the gem in your main hand ---------------------------------
+    ice-formation:
+      name: "Ice Formation"
+      color: "#8CEBFF"
+      particles: true
+      radius: 5
+      duration-seconds: 5           # how long everyone inside stays frozen
+      frost-screen: true            # frozen players get the frost around their screen
+
+  particles:
+    density: 1.0
+    size: 1.0
+    primary-color: "#FFC933"
+    secondary-color: "#FFF3B0"
+
+  passives:
+    double-crit:
+      enabled: true
+      chance-percent: 25          # chance on each hit
+      multiplier: 2.0             # a double crit does this times the normal damage
+      require-full-charge: true   # only fully charged swings can double crit
+    fall-immunity:
+      enabled: true
+    hearts:
+      enabled: true
+      hearts: 15                  # 15 hearts = 30 health points, kept for as long as you own the gem
+    hero-of-the-village:
+      enabled: true
+      level: 1
+    # false = hearts and Hero of the Village work with the gem anywhere in your inventory.
+    # true  = only while it is in your hotbar or offhand.
+    permanent-needs-hotbar: false
+
+  # Icons are font glyphs from the resource pack (assets/redeemedgem/font/icons.json).
+  # Leave one as "" to show nothing there.
+  icons:
+    hud-left: "<font:redeemedgem:icons>\uE000</font>"
+    hud-middle: "<font:redeemedgem:icons>\uE001</font>"
+    hud-right: "<font:redeemedgem:icons>\uE002</font>"
+    chat-prefix: "<font:redeemedgem:icons>\uE001</font>"
+    # Headings in the tooltip
+    passives: ""
+    ability: ""
+    powers: ""
+    # Icon in front of each power in the tooltip (by default the same icon as its slot)
+    line-cleave: "<font:redeemedgem:icons>\uE000</font>"
+    line-dismantle: "<font:redeemedgem:icons>\uE000</font>"
+    line-boogie-woogie: "<font:redeemedgem:icons>\uE001</font>"
+    line-ice-formation: "<font:redeemedgem:icons>\uE002</font>"

@@ -1,0 +1,17 @@
+name: RedeemedGem
+version: '${project.version}'
+main: dev.redeemedgem.RedeemedGemPlugin
+api-version: '1.21'
+description: The Redeemed Gem - a soulbound gem with charges, four powers, four passives, a trust list and an in-game config menu.
+commands:
+  redeemed:
+    description: RedeemedGem command (/redeemed trust works for everyone, the rest is admin only)
+    usage: /<command> <trust|untrust|trusted|give|take|config|status|cooldown|reload>
+    aliases: [rdg]
+permissions:
+  redeemedgem.admin:
+    description: Use the admin side of /redeemed
+    default: op
+  redeemedgem.trust:
+    description: Use /redeemed trust, untrust and trusted
+    default: true
